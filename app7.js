@@ -13,7 +13,7 @@ let drag=null, lp=null, suppressClick=false;
 function canDrag(t){ const card=t.closest(".list > .card"); if(!card || t.closest("input,textarea,select,.ex-body")) return null; return card; }
 function startLP(card,x,y){
 if(lp) clearTimeout(lp.t);
-lp={sx:x,sy:y,t:setTimeout(()=>{ lp=null; const r=card.getBoundingClientRect(); drag={card,list:card.parentElement,off:y-r.top,y};
+lp={sx:x,sy:y,t:setTimeout(()=>{ lp=null; const r=card.getBoundingClientRect(); drag={card,list:card.parentElement,from:card.parentElement.dataset.list,off:y-r.top,y};
 card.classList.add("dragging"); try{navigator.vibrate&&navigator.vibrate(30);}catch(e){} },400)};
 }
 function lpMove(x,y){ if(lp && Math.hypot(x-lp.sx,y-lp.sy)>10){ clearTimeout(lp.t); lp=null; } }
@@ -28,28 +28,38 @@ document.addEventListener("touchcancel",dragEnd);
 main.addEventListener("pointerdown",ev=>{ if(ev.pointerType!=="mouse"||ev.button>0) return; const card=canDrag(ev.target); if(card) startLP(card,ev.clientX,ev.clientY); });
 document.addEventListener("pointermove",ev=>{ if(ev.pointerType!=="mouse") return; if(drag){ ev.preventDefault(); dragMove(ev.clientY); } else lpMove(ev.clientX,ev.clientY); });
 document.addEventListener("pointerup",ev=>{ if(ev.pointerType==="mouse") dragEnd(); });
+function listAt(y){
+const ls=[...main.querySelectorAll(".list")]; let best=drag.list, bd=1e9;
+for(const l of ls){ const r=l.getBoundingClientRect(); const d=y<r.top?r.top-y:(y>r.bottom?y-r.bottom:0); if(d<bd){bd=d;best=l;} }
+return best;
+}
 function dragMove(y){
-const {card,list,off}=drag; drag.y=y;
+const {card,off}=drag; drag.y=y;
 card.style.transform="";
+const list=listAt(y); drag.list=list;
 let before=null;
 for(const c of list.children){ if(c===card) continue; const r=c.getBoundingClientRect(); if(y<r.top+r.height/2){ before=c; break; } }
-if(card.nextElementSibling!==before) list.insertBefore(card,before);
+if(card.parentElement!==list || card.nextElementSibling!==before) list.insertBefore(card,before);
 const r=card.getBoundingClientRect(); card.style.transform=`translateY(${y-off-r.top}px)`;
 if(y<90) window.scrollBy(0,-12); else if(y>innerHeight-150) window.scrollBy(0,12);
 }
 function dragEnd(){
 if(lp){ clearTimeout(lp.t); lp=null; }
 if(!drag) return;
-const {card,list}=drag; drag=null;
+const {card,from}=drag; drag=null;
 card.style.transform=""; card.classList.remove("dragging");
 suppressClick=true; setTimeout(()=>suppressClick=false,400);
-applyOrder(list.dataset.list,[...list.children].map(c=>c.dataset.ex).filter(Boolean));
+applyOrder(card.parentElement.dataset.list, from, card.dataset.ex);
 }
 document.addEventListener("contextmenu",e=>{ if(e.target.closest(".list .card")) e.preventDefault(); });
-function applyOrder(key,ids){
+function applyOrder(key,from,moved){
+const ids=[...main.querySelectorAll(".list > .card")].map(c=>c.dataset.ex).filter(Boolean);
 const merge=(all)=>{ const set=new Set(ids); let k=0; return all.map(id=>set.has(id)?ids[k++]:id); };
 if(key&&key.startsWith("day:")){ const d=ensureDays().find(x=>x.id===key.slice(4)); if(d) d.ids=merge(d.ids); }
-else plan.order=merge(exercises().map(e=>e.id));
+else {
+if(key!==from && key&&key.startsWith("sec:") && moved){ plan.over[moved]=Object.assign({},plan.over[moved]||{},{sec:+key.slice(4)}); }
+plan.order=merge(exercises().map(e=>e.id));
+}
 saveDoc("plan",plan); render();
 }
 let iv=null;
