@@ -10,13 +10,24 @@ render(); $("#exportMsg").textContent=`Sicherung eingespielt: ${n} Trainingstage
 }catch(e){ msg.textContent="Das ist keine gültige Trainingsbuch-Sicherung."; }
 }
 let drag=null, lp=null, suppressClick=false;
-$("#main").addEventListener("pointerdown",ev=>{
-const card=ev.target.closest(".list > .card");
-if(!card || ev.button>0 || ev.target.closest("input,textarea,select,.ex-body")) return;
-const sx=ev.clientX, sy=ev.clientY;
-lp={sx,sy,t:setTimeout(()=>{ lp=null; const r=card.getBoundingClientRect(); drag={card,list:card.parentElement,off:sy-r.top,y:sy};
-card.classList.add("dragging"); try{navigator.vibrate&&navigator.vibrate(30);}catch(e){} },450)};
-});
+function canDrag(t){ const card=t.closest(".list > .card"); if(!card || t.closest("input,textarea,select,.ex-body")) return null; return card; }
+function startLP(card,x,y){
+if(lp) clearTimeout(lp.t);
+lp={sx:x,sy:y,t:setTimeout(()=>{ lp=null; const r=card.getBoundingClientRect(); drag={card,list:card.parentElement,off:y-r.top,y};
+card.classList.add("dragging"); try{navigator.vibrate&&navigator.vibrate(30);}catch(e){} },400)};
+}
+function lpMove(x,y){ if(lp && Math.hypot(x-lp.sx,y-lp.sy)>10){ clearTimeout(lp.t); lp=null; } }
+const main=$("#main");
+main.addEventListener("touchstart",ev=>{ if(ev.touches.length!==1) return; const card=canDrag(ev.target); if(!card) return; const p=ev.touches[0]; startLP(card,p.clientX,p.clientY); },{passive:true});
+document.addEventListener("touchmove",ev=>{ const p=ev.touches[0]; if(!p) return;
+if(drag){ ev.preventDefault(); dragMove(p.clientY); return; }
+lpMove(p.clientX,p.clientY);
+},{passive:false});
+document.addEventListener("touchend",dragEnd);
+document.addEventListener("touchcancel",dragEnd);
+main.addEventListener("pointerdown",ev=>{ if(ev.pointerType!=="mouse"||ev.button>0) return; const card=canDrag(ev.target); if(card) startLP(card,ev.clientX,ev.clientY); });
+document.addEventListener("pointermove",ev=>{ if(ev.pointerType!=="mouse") return; if(drag){ ev.preventDefault(); dragMove(ev.clientY); } else lpMove(ev.clientX,ev.clientY); });
+document.addEventListener("pointerup",ev=>{ if(ev.pointerType==="mouse") dragEnd(); });
 function dragMove(y){
 const {card,list,off}=drag; drag.y=y;
 card.style.transform="";
@@ -26,11 +37,6 @@ if(card.nextElementSibling!==before) list.insertBefore(card,before);
 const r=card.getBoundingClientRect(); card.style.transform=`translateY(${y-off-r.top}px)`;
 if(y<90) window.scrollBy(0,-12); else if(y>innerHeight-150) window.scrollBy(0,12);
 }
-document.addEventListener("pointermove",ev=>{
-if(lp){ if(Math.hypot(ev.clientX-lp.sx,ev.clientY-lp.sy)>10){ clearTimeout(lp.t); lp=null; } return; }
-if(drag){ ev.preventDefault(); dragMove(ev.clientY); }
-},{passive:false});
-document.addEventListener("touchmove",ev=>{ if(drag) ev.preventDefault(); },{passive:false});
 function dragEnd(){
 if(lp){ clearTimeout(lp.t); lp=null; }
 if(!drag) return;
@@ -39,8 +45,6 @@ card.style.transform=""; card.classList.remove("dragging");
 suppressClick=true; setTimeout(()=>suppressClick=false,400);
 applyOrder(list.dataset.list,[...list.children].map(c=>c.dataset.ex).filter(Boolean));
 }
-document.addEventListener("pointerup",dragEnd);
-document.addEventListener("pointercancel",dragEnd);
 document.addEventListener("contextmenu",e=>{ if(e.target.closest(".list .card")) e.preventDefault(); });
 function applyOrder(key,ids){
 const merge=(all)=>{ const set=new Set(ids); let k=0; return all.map(id=>set.has(id)?ids[k++]:id); };
