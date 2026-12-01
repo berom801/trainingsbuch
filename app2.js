@@ -39,6 +39,10 @@ legcurl:{h:[29,24],face:{},s:[32,36],p:[38,62],a:[[[43,48],[50,58]]],l:[[[62,63]
 m:[["l",42,66,59,66,6]],x:`<path d="M24 69H66M26 69L21 30M46 70V90" stroke="#a9b3bf" stroke-width="5" stroke-linecap="round"/>`,xf:`<circle cx="61" cy="82" r="5" fill="#f08c3a"/>`},
 legext:{h:[29,24],face:{},s:[32,36],p:[38,62],a:[[[43,48],[50,58]]],l:[[[62,63],[83,54]]],
 m:[["l",42,59,59,59,6]],x:`<path d="M24 69H66M26 69L21 30M46 70V90" stroke="#a9b3bf" stroke-width="5" stroke-linecap="round"/>`,xf:`<circle cx="84" cy="60" r="5" fill="#f08c3a"/>`},
+waden:{h:[64,20],face:{},s:[59,31],p:[45,55],a:[[[72,30],[84,26]],[[72,34],[84,34]]],l:[[[35,72],[24,88]],[[59,70],[64,88]]],
+m:[["l",32,76,27,84,6]],x:`<path d="M86 6V92M94 6V92M86 24H94M86 44H94M86 64H94M86 84H94" stroke="#a9b3bf" stroke-width="2.5"/>`},
+wackelbrett:{front:1,h:[50,13],s:[50,25],p:[50,51],a:[[[40,36],[29,44]],[[60,36],[71,44]]],l:[[[44,66],[42,77]],[[56,66],[58,77]]],
+m:[["c",43,71,4],["c",57,71,4]],x:`<path d="M37 82A13 10 0 0 0 63 82" fill="#a9b3bf"/><path d="M22 81H78" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/>`,xf:`<path d="M14 66q-4 6 0 12M86 66q4 6 0 12" stroke="#e0a030" stroke-width="2" fill="none" stroke-linecap="round"/>`},
 eigen:{front:1,h:[50,15],s:[50,27],p:[50,54],a:[[[42,40],[39,53]],[[58,40],[61,53]]],l:[[[45,72],[44,90]],[[55,72],[56,90]]],m:[]}
 };
 const C = {skin:"#f2c3a0",skin2:"#dca986",shirt:"#2a9d8f",shirt2:"#238478",shorts:"#3d4a5c",shorts2:"#2e3846",hair:"#5a3a2a",mus:"#e0453a",fib:"#9e2a22"};
