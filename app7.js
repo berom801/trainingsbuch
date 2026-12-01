@@ -83,7 +83,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{ installEvt=e; $("#installBtn").hidden=false; });
 $("#installBtn").onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt=null; $("#installBtn").hidden=true; };
 window.addEventListener("appinstalled",()=>{ $("#installBtn").hidden=true; });
-const THEMES=[["aubergine","Aubergine","#4a2c6b"],["blau","Blau","#1f4e8c"],["ozean","Ozean","#1565c0"],["petrol","Petrol","#0f6b6e"],["wald","Wald","#2f5d3a"],["beere","Beere","#7a2e5d"],["graphit","Graphit","#2b2f36"]];
+const THEMES=[["aubergine","Aubergine","#4a2c6b"],["lagune","Lagune","#00796b"],["navy","Navy + Gold","#1a2a4f"],["kirsche","Kirschrot","#b3261e"],["schiefer","Schiefer + Limette","#37474f"],["lavendel","Lavendel","#5e4b9c"],["mint","Mint","#00695c"],["kaffee","Kaffee","#5d4037"],["kontrast","Schwarz-Weiß","#111111"],["nachtviolett","Nacht Violett","#211a3a"],["terrakotta","Terrakotta","#a8482a"],["nacht","Nacht","#0b2e2d"],["blau","Blau","#1f4e8c"],["ozean","Ozean","#1565c0"],["petrol","Petrol","#0f6b6e"],["wald","Wald","#2f5d3a"],["beere","Beere","#7a2e5d"],["graphit","Graphit","#2b2f36"]];
 function applyTheme(t){ const th=THEMES.find(x=>x[0]===t)||THEMES[0]; document.documentElement.dataset.theme=th[0]; const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=th[2]; try{ localStorage.setItem("tb_theme2",th[0]); }catch(e){} }
 (()=>{ let t="aubergine"; try{ t=localStorage.getItem("tb_theme2")||"aubergine"; }catch(e){} applyTheme(t); })();
 const _renderPlan=renderPlan;
