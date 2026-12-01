@@ -90,3 +90,15 @@ const _renderPlan=renderPlan;
 renderPlan=function(){ _renderPlan(); const t=document.documentElement.dataset.theme||"blau";
 main.insertAdjacentHTML("beforeend",`<h2>Farbe</h2><div class="themes">${THEMES.map(x=>`<button data-theme-pick="${x[0]}" aria-pressed="${x[0]===t}"><span style="background:${x[2]}"></span>${x[1]}</button>`).join("")}</div>`); };
 main.addEventListener("click",ev=>{ const b=ev.target.closest("[data-theme-pick]"); if(b){ applyTheme(b.dataset.themePick); render(); } });
+function toast(t){ const d=document.createElement("div"); d.textContent=t; d.setAttribute("role","status"); d.style.cssText="position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:var(--good);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center"; document.body.appendChild(d); setTimeout(()=>d.remove(),3500); }
+main.addEventListener("click",ev=>{ const b=ev.target.closest("[data-feel]"); if(!b||b.dataset.feel!=="leicht") return;
+const id=b.dataset.ex, ex=exById(id); if(!ex||ex.kind!=="kg") return; const e=getEntry(id,true); if(e.feel!=="leicht") return;
+const done=e.sets.filter(s=>s.done), base=Math.max(0,...(done.length?done:e.sets).map(s=>num(s.w)||0)); if(!base) return;
+const nw=+(base+(ex.inc||2.5)).toFixed(2); let n=0; e.sets.forEach(s=>{ if(!s.done){ s.w=nw; n++; } });
+if(n){ saveSession(todayKey()); render(); toast(`War leicht – offene Sätze jetzt mit ${fmt(nw)} kg`); }
+else toast(`War leicht – nächstes Training mit ${fmt(nw)} kg`);
+});
+const _ruleRec=ruleRec;
+ruleRec=function(ex,entry){ const r=_ruleRec(ex,entry);
+if(ex.kind==="kg" && entry.feel==="leicht" && r){ const w=Math.max(0,...(entry.sets||[]).filter(s=>s.done).map(s=>num(s.w)||0)); if(w && (r.w==null || r.w<=w)){ const nw=+(w+(ex.inc||2.5)).toFixed(2); return Object.assign({},r,{w:nw,r:ex.lo,text:`War leicht – nächstes Mal ${fmt(nw)} kg und bei ${ex.lo} Wdh. starten.`}); } }
+return r; };
