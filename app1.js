@@ -2,7 +2,7 @@ const SECTIONS = ["Mobilisation & Matte","Cube","Sprossenwand","Geräte","Aufwä
 const SEC_ORDER = [4,0,1,2,3];
 const secList = ()=>SEC_ORDER.map(i=>[SECTIONS[i],i]);
 const DEFAULT_DAYS = [
-{id:"leg",name:"Leg Day",ids:["laufband","splitsquat","stepper","squathold","squatreck","legcurl","legext","schulterbruecke"]},
+{id:"leg",name:"Leg Day",ids:["laufband","wackelbrett","splitsquat","stepper","squathold","wadendehnen","squatreck","legcurl","legext","schulterbruecke"]},
 {id:"rumpf",name:"Rumpftag",ids:["laufband","schulterkreisen","katzekuh","bearhold","flieger","brustanheben","deadbug","situps"]},
 {id:"ober",name:"Oberkörper",ids:["laufband","schulterkreisen","seitheben","latzug","rudern","bizeps","trizeps"]}
 ];
@@ -47,6 +47,12 @@ tips:["Schultern nicht zu den Ohren ziehen","Kein Schwung aus dem Rücken"]},
 {id:"squathold",sec:2,name:"Squat Hold mit grünem Band",kind:"zeit",sets:3,lo:30,hi:30,pic:"squathold",plan:"90° anstreben · 3× 30 s",
 steps:["Grünes Band an der Sprossenwand befestigen, Enden mit beiden Händen greifen.","Etwas zurücktreten, bis das Band gespannt ist.","In die Hocke sinken, Ziel: Oberschenkel waagerecht (90°).","Position halten, das Band gibt Halt."],
 tips:["Fersen bleiben am Boden","Knie zeigen in Richtung Zehen"]},
+{id:"wadendehnen",sec:2,name:"Waden dehnen an der Sprossenwand",kind:"zeit",sets:2,lo:30,hi:30,unit:"je Seite",pic:"waden",
+steps:["Vor die Sprossenwand stellen, Hände auf Schulterhöhe an eine Sprosse.","Ein Bein weit nach hinten stellen, Ferse fest am Boden, Knie gestreckt.","Vorderes Knie beugen und das Becken Richtung Wand schieben, bis die hintere Wade zieht.","Halten, ruhig weiteratmen, dann Seite wechseln."],
+tips:["Hintere Fußspitze zeigt nach vorn","Nicht wippen, Dehnung langsam aufbauen"]},
+{id:"wackelbrett",sec:0,name:"Wackelbrett",kind:"zeit",sets:3,lo:30,hi:30,pic:"wackelbrett",
+steps:["Hüftbreit auf das Wackelbrett stellen, zur Sicherheit neben einer Wand oder Stange.","Knie leicht beugen, Bauch fest, Blick nach vorn.","Brett ruhig in der Waage halten, ohne dass der Rand den Boden berührt.","Steigerung: Augen schließen oder auf einem Bein stehen."],
+tips:["Kleine Bewegungen aus den Fußgelenken","Bei Unsicherheit mit einer Hand festhalten"]},
 {id:"latzug",sec:3,name:"Latzug",kind:"kg",sets:3,lo:10,hi:12,w:40,inc:2.5,pic:"latzug",plan:"Seilzug Turm 2A · 40 kg · 12",
 steps:["Sitzen, Oberschenkel unter dem Polster fixieren.","Stange etwas breiter als schulterbreit greifen.","Brust raus und Stange zur oberen Brust ziehen, Ellenbogen nach unten.","Langsam zurück nach oben, bis die Arme fast gestreckt sind."],
 tips:["Nicht nach hinten lehnen und reißen","Schulterblätter zuerst nach unten ziehen"]},
