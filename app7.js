@@ -83,3 +83,10 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{ installEvt=e; $("#installBtn").hidden=false; });
 $("#installBtn").onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt=null; $("#installBtn").hidden=true; };
 window.addEventListener("appinstalled",()=>{ $("#installBtn").hidden=true; });
+const THEMES=[["blau","Blau","#1f4e8c"],["ozean","Ozean","#1565c0"],["petrol","Petrol","#0f6b6e"],["wald","Wald","#2f5d3a"],["beere","Beere","#7a2e5d"],["graphit","Graphit","#2b2f36"]];
+function applyTheme(t){ const th=THEMES.find(x=>x[0]===t)||THEMES[0]; document.documentElement.dataset.theme=th[0]; const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=th[2]; try{ localStorage.setItem("tb_theme",th[0]); }catch(e){} }
+(()=>{ let t="blau"; try{ t=localStorage.getItem("tb_theme")||"blau"; }catch(e){} applyTheme(t); })();
+const _renderPlan=renderPlan;
+renderPlan=function(){ _renderPlan(); const t=document.documentElement.dataset.theme||"blau";
+main.insertAdjacentHTML("beforeend",`<h2>Farbe</h2><div class="themes">${THEMES.map(x=>`<button data-theme-pick="${x[0]}" aria-pressed="${x[0]===t}"><span style="background:${x[2]}"></span>${x[1]}</button>`).join("")}</div>`); };
+main.addEventListener("click",ev=>{ const b=ev.target.closest("[data-theme-pick]"); if(b){ applyTheme(b.dataset.themePick); render(); } });
