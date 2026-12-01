@@ -117,8 +117,10 @@ html[data-theme=graphit]{--blue:#2b2f36;--blue-2:#eceef1;--accent:#e4572e;--bg:#
 html[data-theme=beere]{--blue:#7a2e5d;--blue-2:#f5e7ef;--accent:#d9822b;--bg:#f8f4f6}
 html[data-theme=wald]{--blue:#2f5d3a;--blue-2:#e6f0e8;--accent:#c8641a;--bg:#f4f6f2}
 html[data-theme=ozean]{--blue:#1565c0;--blue-2:#e3f0fc;--accent:#ff8f00;--bg:#f3f7fb}
+html[data-theme=aubergine]{--blue:#4a2c6b;--blue-2:#efeaf5;--accent:#a8591a;--bg:#f5f3f8;--line:#dcd5e6}
 }
 .themes{display:flex;flex-wrap:wrap;gap:8px}
 .themes button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .themes button[aria-pressed=true]{border:2px solid var(--ink)}
 .themes span{width:20px;height:20px;border-radius:50%}
+@media (prefers-color-scheme:dark){html[data-theme=aubergine]{--blue:#8a68c4;--blue-2:#2a2140;--bg:#14111b;--card:#1d1828;--line:#342b45}html[data-theme=aubergine] header{background:#2e2142}}
