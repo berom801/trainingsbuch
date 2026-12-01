@@ -118,9 +118,26 @@ html[data-theme=beere]{--blue:#7a2e5d;--blue-2:#f5e7ef;--accent:#d9822b;--bg:#f8
 html[data-theme=wald]{--blue:#2f5d3a;--blue-2:#e6f0e8;--accent:#c8641a;--bg:#f4f6f2}
 html[data-theme=ozean]{--blue:#1565c0;--blue-2:#e3f0fc;--accent:#ff8f00;--bg:#f3f7fb}
 html[data-theme=aubergine]{--blue:#4a2c6b;--blue-2:#efeaf5;--accent:#a8591a;--bg:#f5f3f8;--line:#dcd5e6}
+html[data-theme=lagune]{--blue:#00796b;--blue-2:#e0f2ef;--accent:#c8641a;--bg:#f2f7f6}
+html[data-theme=navy]{--blue:#1a2a4f;--blue-2:#e6e9f1;--accent:#9c6500;--bg:#f3f4f7}
+html[data-theme=kirsche]{--blue:#b3261e;--blue-2:#fbe9e7;--accent:#8a5a00;--bg:#faf4f3}
+html[data-theme=schiefer]{--blue:#37474f;--blue-2:#e9eef0;--accent:#4f7a00;--bg:#f3f5f6}
+html[data-theme=lavendel]{--blue:#5e4b9c;--blue-2:#ece8f7;--accent:#b0541c;--bg:#f4f2fb;--line:#ddd8ee}
+html[data-theme=mint]{--blue:#00695c;--blue-2:#dff0ea;--accent:#b0541c;--bg:#eef7f4;--line:#cfe3dc}
+html[data-theme=kaffee]{--blue:#5d4037;--blue-2:#efe6dd;--accent:#a8591a;--bg:#f5f0eb;--line:#e0d5cb}
+html[data-theme=kontrast]{--blue:#111111;--blue-2:#eeeeee;--accent:#c62828;--bg:#ffffff;--line:#bdbdbd;--ink-2:#333333;--muted:#555555}
+html[data-theme=terrakotta]{--blue:#a8482a;--blue-2:#f3e9df;--accent:#3f7d4a;--bg:#f6f0e8;--line:#e2d6c8}
 }
 .themes{display:flex;flex-wrap:wrap;gap:8px}
 .themes button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .themes button[aria-pressed=true]{border:2px solid var(--ink)}
 .themes span{width:20px;height:20px;border-radius:50%}
 @media (prefers-color-scheme:dark){html[data-theme=aubergine]{--blue:#8a68c4;--blue-2:#2a2140;--bg:#14111b;--card:#1d1828;--line:#342b45}html[data-theme=aubergine] header{background:#2e2142}}
+html[data-theme=nacht]{color-scheme:dark;--blue:#1f8582;--blue-2:#1d2c2c;--accent:#7fd1cd;--ink:#e6eeee;--ink-2:#c3cfcf;--muted:#9fb0b1;--bg:#101517;--card:#1b2326;--line:#33403f;--good:#2f8a55;--warn:#e8b04a}
+html[data-theme=nachtviolett]{color-scheme:dark;--blue:#6a4fb3;--blue-2:#251f38;--accent:#c3b2f2;--ink:#ece9f5;--ink-2:#cbc5dc;--muted:#a59fb8;--bg:#121019;--card:#1c1926;--line:#342e45;--good:#2f8a55;--warn:#e8b04a}
+html[data-theme=nacht] header{background:#0b2e2d}
+html[data-theme=nachtviolett] header{background:#211a3a}
+html[data-theme^=nacht] .btn.primary,html[data-theme^=nacht] .seg button[aria-pressed=true],html[data-theme^=nacht] .chips button[aria-pressed=true]{color:#fff}
+html[data-theme^=nacht] nav.tabs button[aria-selected=true]{color:var(--accent)}
+html[data-theme^=nacht] .chip.done{background:#173826}
+html[data-theme^=nacht] .chip:not(.done){color:var(--accent)}
